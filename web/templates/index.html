@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MEDI-MERCY</title>
+<style>
+:root{--ink:#16273a;--muted:#5d6e7e;--line:#e3e9ef;--bg:#f6f8fb;--gold:#e8b53f;--sky:#5aa9e6;--brand:#1d5d8f;--good:#2b8a57;--bad:#c2483b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--brand)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+/* ---------- 상단 ---------- */
+.hero{position:relative;min-height:440px;display:flex;align-items:flex-end;color:#fff;overflow:hidden;
+  background:url("/static/img/hero.jpg") center 30%/cover no-repeat,
+             radial-gradient(1200px 500px at 75% 15%,rgba(255,231,160,.85),transparent 60%),
+             linear-gradient(160deg,#9fd3ff 0%,#3f7fbf 45%,#1b3556 100%)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,25,40,.05) 30%,rgba(10,25,40,.72))}
+.hero .wrap{position:relative;z-index:1;padding-bottom:46px;width:100%}
+.hero h1{margin:0;font-size:clamp(44px,8vw,84px);letter-spacing:2px;font-weight:900;text-shadow:0 4px 24px rgba(0,0,0,.35)}
+.hero p{margin:6px 0 0;font-size:clamp(17px,2.4vw,22px);font-weight:600;text-shadow:0 2px 12px rgba(0,0,0,.4)}
+.hero p span{color:var(--gold)}
+.jump{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.jump a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:6px 16px;font-size:14px;backdrop-filter:blur(4px);background:rgba(255,255,255,.08)}
+.jump a:hover,.jump a:focus-visible{background:rgba(255,255,255,.22);outline:none}
+
+/* ---------- 칸 ---------- */
+section{padding:46px 0 10px}
+.step{display:flex;align-items:baseline;gap:12px;margin:0 0 16px}
+.step b{font-size:13px;color:var(--brand);background:#e3eef8;border-radius:999px;padding:2px 12px}
+.step h2{margin:0;font-size:26px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px 28px;box-shadow:0 1px 2px rgba(20,40,60,.04)}
+.muted{color:var(--muted);font-size:14px}
+
+/* 업로드 */
+.drop{border:2px dashed #b9cde0;border-radius:14px;padding:34px 20px;text-align:center;background:#fafcfe;transition:.15s}
+.drop.over{border-color:var(--brand);background:#eef5fb}
+.drop input{display:none}
+.btn{display:inline-block;background:var(--brand);color:#fff;border:0;border-radius:10px;padding:11px 22px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.light{background:#e7eff7;color:var(--brand)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn:focus-visible{outline:3px solid #9fc6e6;outline-offset:2px}
+.progress{height:8px;background:#e7edf3;border-radius:6px;overflow:hidden;margin:14px 0 6px}
+.progress i{display:block;height:100%;width:0;background:var(--brand);transition:width .2s}
+.upmsg{min-height:22px}
+
+/* 분석 */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:22px}
+.kpi{background:#f3f7fb;border-radius:12px;padding:14px 16px}
+.kpi b{display:block;font-size:26px;line-height:1.2}
+.kpi span{font-size:13px;color:var(--muted)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
+h3{font-size:16px;margin:0 0 10px}
+.hbar{display:grid;grid-template-columns:130px 1fr 60px;gap:10px;align-items:center;font-size:14px;margin:7px 0}
+.track{height:10px;background:#e9eff4;border-radius:6px;overflow:hidden}
+.track i{display:block;height:100%;border-radius:6px;background:var(--sky)}
+.track i.red{background:var(--bad)}
+.alert{border-radius:12px;padding:12px 16px;margin:18px 0 0;font-size:15px}
+.alert.bad{background:#fbecea;color:#7d2c23}
+.alert.ok{background:#e8f5ee;color:#1e5e3c}
+
+/* 방향성 */
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 20px}
+.flow div{background:#f3f7fb;border-radius:10px;padding:8px 14px;font-size:14px}
+.flow div.hl{background:#e8f5ee;color:var(--good);font-weight:700}
+.flow span{color:#9db0c2}
+
+/* 파이프라인 슬라이더 */
+.rail-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.arrows button{border:1px solid var(--line);background:#fff;border-radius:50%;width:38px;height:38px;cursor:pointer;font-size:16px}
+.arrows button:focus-visible{outline:3px solid #9fc6e6}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 4px 18px;scrollbar-width:thin}
+.card{position:relative;flex:0 0 270px;scroll-snap-align:start;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:18px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:transform .12s,box-shadow .12s}
+.card:hover,.card:focus-visible{transform:translateY(-2px);box-shadow:0 8px 22px rgba(20,40,60,.1);outline:none}
+.card.best{border-color:var(--good);background:linear-gradient(180deg,#f0faf4,#fff 55%)}
+.card.worst{border-color:#e7b2ab;background:linear-gradient(180deg,#fdf2f0,#fff 55%)}
+.card.pending{border-style:dashed;background:#fbfcfe}
+.ribbon{position:absolute;top:-11px;left:16px;font-size:12px;font-weight:900;letter-spacing:1px;border-radius:6px;padding:2px 10px;color:#fff}
+.best .ribbon{background:var(--good)} .worst .ribbon{background:var(--bad)} .pending .ribbon{background:#8aa1b6}
+.card small{color:var(--muted);font-size:12px}
+.card h4{margin:4px 0 10px;font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:12px}
+.chips span{font-size:12px;background:#eef3f8;border-radius:6px;padding:1px 7px}
+.chips span.key{background:#e2f2e9;color:var(--good);font-weight:700}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:13px}
+.mini div{background:#f5f8fb;border-radius:8px;padding:6px 8px}
+.mini b{display:block;font-size:17px}
+.state{margin-top:12px;font-size:13px;font-weight:700}
+.state.done{color:var(--good)} .state.wait{color:#8a6a10}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+
+/* 상세 */
+.sheet{position:fixed;inset:0;background:rgba(14,28,42,.45);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.sheet[hidden]{display:none}
+.sheet .box{background:#fff;width:min(820px,100%);max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;padding:26px 30px 34px}
+.sheet .top{display:flex;justify-content:space-between;align-items:start;gap:12px}
+.close{border:0;background:#eef3f8;border-radius:10px;padding:8px 14px;font:inherit;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+td,th{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--muted);font-weight:600;width:42%}
+sup.fn a{font-size:11px;font-weight:700;color:var(--brand);text-decoration:none;margin-left:1px}
+sup.fn a:hover,sup.fn a:focus-visible{text-decoration:underline}
+sup.fn+sup.fn::before{content:",";font-size:11px;color:var(--brand)}
+dl.gloss{display:grid;grid-template-columns:220px 1fr;gap:0;margin:0}
+dl.gloss dt,dl.gloss dd{margin:0;padding:12px 4px;border-bottom:1px solid var(--line)}
+dl.gloss dt{font-weight:700}
+dl.gloss dt span{color:var(--brand);margin-right:8px;font-size:13px}
+dl.gloss dd{color:#2c3e50;font-size:15px}
+dl.gloss :target{background:#fff6dc}
+@media (max-width:640px){dl.gloss{grid-template-columns:1fr}dl.gloss dt{border-bottom:0;padding-bottom:0}}
+footer{padding:40px 0 50px;color:var(--muted);font-size:13px;text-align:center}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="hero" role="banner">
+  <div class="wrap">
+    <h1>MEDI-MERCY</h1>
+    <p>전처리는 제게 맡기세요! <span>— 당신의 메디 메르시가</span></p>
+    <nav class="jump" aria-label="바로 가기">
+      <a href="#upload">① Upload</a><a href="#analysis">② Data analysis</a><a href="#pipeline">③ Preprocessing pipeline</a><a href="#glossary">용어 설명</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- ① 업로드 -->
+  <section id="upload" aria-labelledby="h-upload">
+    <div class="step"><b>STEP 1</b><h2 id="h-upload">Upload dataset</h2></div>
+    <div class="panel">
+      <div class="drop" id="drop">
+        <p style="margin:0 0 12px;font-size:17px"><b>흉부 X-ray 데이터셋 zip</b>을 끌어 놓거나 선택하세요</p>
+        <label class="btn" for="zip">zip 파일 선택</label>
+        <input id="zip" type="file" accept=".zip,application/zip">
+        <p class="muted" style="margin:12px 0 0">폴더 구조 <code>[train|val|test/]&lt;class&gt;/&lt;image&gt;</code> 또는 <code>labels.csv</code> · 최대 3 GiB · 내 S3 <code>uploads/</code> 폴더에 저장돼요</p>
+      </div>
+      <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+      <div class="upmsg muted" id="upmsg" role="status" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ② 분석 -->
+  <section id="analysis" aria-labelledby="h-analysis">
+    <div class="step"><b>STEP 2</b><h2 id="h-analysis">Data analysis</h2></div>
+    <div class="panel" id="analysis-body"><p class="muted">불러오는 중…</p></div>
+  </section>
+
+  <!-- ③ 파이프라인 -->
+  <section id="pipeline" aria-labelledby="h-pipeline">
+    <div class="step"><b>STEP 3</b><h2 id="h-pipeline">Preprocessing pipeline</h2></div>
+    <div class="panel">
+      <div id="direction"></div>
+      <div class="rail-head">
+        <div class="legend"><span><i style="background:var(--good)"></i>BEST<sup class="fn"><a href="#fn-best">17</a></sup></span><span><i style="background:var(--bad)"></i>WORST</span><span>← 최신 · 오래된 버전 →</span></div>
+        <div class="arrows"><button type="button" id="prev" aria-label="왼쪽(최신)으로">‹</button> <button type="button" id="next" aria-label="오른쪽(이전)으로">›</button></div>
+      </div>
+      <div class="rail" id="rail" role="list" aria-label="전처리 파이프라인 목록, 왼쪽이 최신"></div>
+      <p class="muted" id="rail-note"></p>
+    </div>
+  </section>
+  <section id="glossary" aria-labelledby="h-gloss">
+    <div class="step"><b>NOTE</b><h2 id="h-gloss">용어 설명</h2></div>
+    <div class="panel"><dl class="gloss" id="gloss"></dl>
+      <p class="muted" style="margin:14px 0 0">본문의 작은 번호를 누르면 여기로 내려와요. 브라우저 뒤로 가기를 누르면 원래 자리로 돌아가요.</p></div>
+  </section>
+</main>
+
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+  <div class="box" id="sheet-box"></div>
+</div>
+
+<footer>MEDI-MERCY · SKKU AWS SAY 3기 P1 · 연구용 프로토타입이며 진단에 쓰지 않는다</footer>
+
+<script>
+const LABEL={NORMAL:"정상",BACTERIAL_PNEUMONIA:"세균성 폐렴",VIRAL_PNEUMONIA:"바이러스성 폐렴"};
+const CUE={aspect:["Aspect ratio","aspect"],lung_share_height:["Lung height share","lungh"],lung_share_width:["Lung width share","lungw"]};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const lab=c=>LABEL[c]||c;
+const pct=(v,d=1)=>(v*100).toFixed(d)+"%";
+const num=v=>typeof v==="number"?v.toFixed(3):(v??"-");
+const day=s=>s?new Date(s).toLocaleString("ko-KR",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"}):"";
+let DATA=null;
+const GLOSS=[
+ ["shortcut","Shortcut (shortcut learning)","모델이 진짜 병변 대신, 정답과 우연히 같이 움직이는 엉뚱한 단서를 보고 맞히는 현상이에요. 이 데이터에서는 '정상 사진만 위아래 여백이 많다'는 촬영 습관이 그 단서였어요."],
+ ["framing","Framing","사진을 어떤 구도로 찍었는지예요. 위아래·좌우 여백, 가로세로 비율 같은 것이에요. 병과는 관계가 없어요."],
+ ["sep","Separability","그 정보 하나만으로 클래스를 얼마나 잘 가를 수 있는지예요(AUC 기준). 0.5는 동전 던지기와 같고 1.0은 완벽하게 갈린다는 뜻이에요. 0.7 이상이면 shortcut을 의심해요."],
+ ["aspect","Aspect ratio","사진의 가로 ÷ 세로 비율이에요."],
+ ["lungh","Lung height share","폐가 사진 세로 길이에서 차지하는 비율이에요. 작을수록 폐 위아래에 여백(목, 배)이 많이 찍혔다는 뜻이에요."],
+ ["lungw","Lung width share","폐가 사진 가로 길이에서 차지하는 비율이에요. 작을수록 좌우 여백이 많아요."],
+ ["leak","Patient leakage","같은 환자의 사진이 학습용과 시험용에 동시에 들어가는 문제예요. 모델이 이미 본 환자를 다시 맞히게 돼서 점수가 부풀려져요. 0명이어야 정상이에요."],
+ ["dup","Exact duplicates","파일 내용이 완전히 똑같은 이미지 묶음의 수예요. 분할을 넘나드는 중복은 엔진이 자동으로 뺐어요."],
+ ["split","train / val / test","train은 학습용, val은 학습 중 비교용, test는 마지막에 한 번만 보는 시험용 데이터예요. 같은 환자가 두 곳에 섞이지 않게 환자 단위로 나눴어요."],
+ ["baseline","Baseline","아무 보정 없이 원본을 정사각형으로 맞춘 버전이에요. 다른 후보가 나아졌는지 재는 비교 기준이에요."],
+ ["crop","Lung crop","폐 분할 모델(PSPNet)이 찾은 폐 영역만 잘라 내는 전처리예요. 여백이 사라져서 framing shortcut이 함께 사라져요."],
+ ["clahe","CLAHE","사진을 작은 칸으로 나눠 칸마다 대비를 높이는 보정이에요. 흐린 부분이 또렷해지지만 구도는 그대로예요."],
+ ["gamma","Gamma correction","밝기 곡선을 바꿔 전체를 조금 어둡게(또는 밝게) 만드는 보정이에요."],
+ ["reframe","Reframing test","폐는 그대로 두고 사진 위아래 여백만 잘라 낸 뒤 모델에 다시 넣어 보는 시험이에요. 판정이 많이 바뀌면 모델이 폐가 아니라 여백을 보고 있었다는 뜻이에요."],
+ ["flip","Flip rate","Reframing test에서 판정이 바뀐 사진의 비율이에요. 낮을수록 좋아요. Baseline보다 절반 이하로 줄면 Pass예요."],
+ ["f1","Macro-F1","클래스마다 F1(정확히 골라낸 정도와 빠짐없이 찾은 정도의 평균)을 구해서 똑같은 비중으로 평균 낸 점수예요. 클래스 수가 달라도 한 클래스에 치우치지 않아요."],
+ ["best","BEST / WORST","BEST는 엔진이 규칙으로 고른 추천이에요. WORST는 reframing test에 실패한 후보 중 test Macro-F1이 가장 낮은 후보예요."],
+ ["valtest","val vs test 점수","val은 학습 데이터와 같은 곳에서 나와서 shortcut이 통해요. 그래서 val 점수만 보면 shortcut을 잘 쓰는 전처리가 1등이 돼요. test는 추천을 정한 뒤 한 번만 계산한 참고값이에요."],
+ ["recall","Recall","실제 그 클래스 사진 중 모델이 맞힌 비율이에요."],
+ ["prior","Prior shift","데이터셋 사이에 클래스 비율이 다른 것이에요. 이 데이터는 정상 비율이 train 쪽 약 26%, test 37.5%예요."],
+ ["ci","95% CI","환자를 무작위로 다시 뽑아 점수를 수천 번 다시 계산했을 때 차이가 이 범위 안에 들어온다는 뜻이에요. 범위 전체가 0보다 크면 우연이 아닐 가능성이 높아요."],
+];
+const FN=Object.fromEntries(GLOSS.map((g,i)=>[g[0],i+1]));
+const fn=k=>`<sup class="fn"><a href="#fn-${k}" aria-label="용어 설명 ${FN[k]}">${FN[k]}</a></sup>`;
+function renderGlossary(){
+  document.getElementById('gloss').innerHTML=GLOSS.map(([k,t,d],i)=>`<dt id="fn-${k}" tabindex="-1"><span>${i+1}</span>${esc(t)}</dt><dd>${esc(d)}</dd>`).join("");
+}
+
+// ================= 데이터 =================
+async function load(){
+  DATA=await (await fetch('/api/data')).json();
+  renderGlossary(); renderAnalysis(); renderPipelines(); openFromHash();
+}
+
+function renderAnalysis(){
+  const A=DATA.analysis; if(!A){return;}
+  const total=Object.values(A.class_counts).reduce((x,y)=>x+y,0);
+  const cls=A.classes.map(c=>`<div class="hbar"><span>${esc(lab(c))}</span><div class="track"><i style="width:${A.class_counts[c]/total*100}%"></i></div><b>${A.class_counts[c].toLocaleString()}</b></div>`).join("");
+  const cues=Object.entries(A.cues).map(([k,v])=>`<div class="hbar"><span>${esc((CUE[k]||[k])[0])}${CUE[k]?fn(CUE[k][1]):''}</span><div class="track"><i class="${v>=A.threshold?'red':''}" style="width:${(v-0.5)*200}%"></i></div><b>${v.toFixed(3)}</b></div>`).join("");
+  const share=Object.entries(A.lung_share||{}).map(([c,v])=>`<tr><td>${esc(lab(c))}</td><td>${v.dev}</td><td>${v.test}</td></tr>`).join("");
+  const split=Object.entries(A.split_images).map(([k,v])=>`${k} ${v.toLocaleString()}`).join(" · ");
+  document.getElementById('analysis-body').innerHTML=`
+    <p class="muted" style="margin-top:0">${esc(DATA.dataset.name)} · <code>${esc(DATA.dataset.s3_uri)}</code></p>
+    <div class="kpis">
+      <div class="kpi"><b>${A.images.toLocaleString()}</b><span>Images (손상 ${A.broken}장)</span></div>
+      <div class="kpi"><b>${A.patients.toLocaleString()}</b><span>Patients</span></div>
+      <div class="kpi"><b>${A.patient_leaks["train-val"]+A.patient_leaks["dev-test"]}</b><span>Patient leakage${fn("leak")}</span></div>
+      <div class="kpi"><b>${A.duplicates}</b><span>Exact duplicates${fn("dup")}</span></div>
+    </div>
+    <div class="two">
+      <div><h3>Class distribution</h3>${cls}<p class="muted">${esc(split)}${fn("split")} · 환자 단위로 나눔</p></div>
+      <div><h3>Framing${fn("framing")} separability${fn("sep")}</h3>${cues}
+        <p class="muted">사진 구도 하나만으로 클래스가 얼마나 갈리는지예요. 0.5는 상관없음, ${A.threshold} 이상이면 shortcut 의심(빨강).</p></div>
+    </div>
+    ${share?`<h3 style="margin-top:20px">Lung height share${fn("lungh")} (train/val → test)</h3><table><tr><th style="width:auto">클래스</th><th style="width:auto">dev</th><th style="width:auto">test</th></tr>${share}</table>`:''}
+    <div class="alert ${A.shortcut_detected?'bad':'ok'}"><b>${A.shortcut_detected?'Shortcut detected':'No clear shortcut'}</b>${fn("shortcut")} — ${A.shortcut_detected?
+      `사진 가로세로 비율만으로 클래스가 ${A.cues.aspect.toFixed(3)} 수준으로 갈려요. 정상 사진만 위아래 여백이 많이 찍혀 있어서, 모델이 폐 대신 여백을 보고 정상을 맞힐 위험이 커요.`:
+      '사진 구도만으로는 클래스가 잘 갈리지 않아요.'}</div>`;
+}
+
+function card(p){
+  const m=p.metrics||{};
+  const key=new Set(["Lung crop","CLAHE","Gamma 1.4"]);
+  const ribbon=p.badge==="best"?"BEST":p.badge==="worst"?"WORST":p.status==="pending"?"WAITING":"";
+  const metrics=p.status==="pending"?`<div class="mini"><div><b>-</b>val F1</div><div><b>-</b>test F1</div></div>`:
+    `<div class="mini"><div><b>${num(m.val_macro_f1)}</b>val F1</div><div><b>${num(m.test_macro_f1)}</b>test F1</div>
+     ${m.flip_rate!==undefined?`<div><b>${pct(m.flip_rate)}</b>flip rate</div>`:''}<div><b style="font-size:14px">${esc(m.blocking||'-')}</b>reframing test</div></div>`;
+  return `<button class="card ${p.badge||''} ${p.status==='pending'?'pending':''}" role="listitem" data-id="${esc(p.id)}" aria-label="${esc(p.title)} 상세 보기">
+    ${ribbon?`<span class="ribbon">${ribbon}</span>`:''}
+    <small>${esc(p.group)} · ${esc(day(p.created_at))}</small><h4>${esc(p.title)}</h4>
+    <div class="chips">${p.steps.map(s=>`<span class="${key.has(s)?'key':''}">${esc(s)}</span>`).join("")}</div>
+    ${metrics}
+    <div class="state ${p.status==='pending'?'wait':'done'}">${p.status==='pending'?'● 분석 대기 중':(p.download?'✓ 완료 · 다운로드 가능':'✓ 완료')}</div></button>`;
+}
+
+function renderPipelines(){
+  const D=DATA.direction;
+  if(D){
+    document.getElementById('direction').innerHTML=`
+      <div class="flow" aria-label="분석 결과에 따른 전처리 방향">
+        <div>${DATA.analysis.shortcut_detected?'Shortcut detected':'No shortcut'}${fn("shortcut")}</div><span>→</span>
+        <div>5 candidates · same ResNet18</div><span>→</span>
+        <div>Reframing test${fn("reframe")} · Baseline flip rate${fn("flip")} ${pct(D.blocking.baseline_flip_rate)}</div><span>→</span>
+        <div class="hl">BEST: ${esc(D.recommended_title)}</div></div>
+      <p class="muted" style="margin:-8px 0 18px">${esc(D.summary)}. 추천을 정한 뒤 test에서 확인해 보니 BEST가 Baseline보다 Macro-F1${fn("f1")} <b>${D.test_reference.recommended_minus_baseline>=0?'+':''}${D.test_reference.recommended_minus_baseline}</b> 높았어요 (95% CI${fn("ci")} ${D.test_reference.ci95_patient_bootstrap.join(' ~ ')}).</p>`;
+  }
+  const pending=(DATA.uploads||[]).slice().reverse().map((u,i)=>({id:`upload-${i}`,group:"New upload",title:u.filename,status:"pending",
+    created_at:u.uploaded_at,steps:["Audit","Split","Diagnose","5 candidates","Reframing test","Recommend"],metrics:{},upload:u,
+    verdict:`S3에 저장됐고 분석을 기다리고 있어요. Studio의 medi_mercy_run_engine.ipynb에서 DATASET_ZIP에 아래 S3 주소를 넣고 실행하면, 이 자리에 결과가 생겨요.`}));
+  DATA._all=[...pending,...DATA.pipelines];
+  const rail=document.getElementById('rail');
+  rail.innerHTML=DATA._all.map(card).join("");
+  rail.querySelectorAll('.card').forEach(el=>el.addEventListener('click',()=>{location.hash='p='+el.dataset.id;}));
+  document.getElementById('rail-note').textContent=`박스를 누르면 자세한 지표가 열리고, 뒤로 가기를 누르면 닫혀요 · 다운로드 링크는 ${day(DATA.links_expire_at)}까지 유효해요`;
+}
+
+// ================= 상세 (뒤로 가기로 닫힘) =================
+const sheet=document.getElementById('sheet'),box=document.getElementById('sheet-box');
+let lastFocus=null;
+function openFromHash(){
+  const m=location.hash.match(/^#p=(.+)$/);
+  if(!m||!DATA){const was=!sheet.hidden;sheet.hidden=true;
+    const t=location.hash.startsWith('#fn-')&&document.getElementById(location.hash.slice(1));
+    if(t){t.scrollIntoView({block:'center'});t.focus({preventScroll:true});}else if(was&&lastFocus)lastFocus.focus();return;}
+  const p=(DATA._all||[]).find(x=>x.id===decodeURIComponent(m[1]));if(!p){sheet.hidden=true;return;}
+  lastFocus=document.activeElement;
+  const mt=p.metrics||{};
+  const rec=Object.entries(mt.test_recall||{}).map(([c,v])=>`${esc(lab(c))} ${pct(v)}`).join(" · ");
+  const drop=Object.entries(mt.own_class_rate_drop||{}).map(([c,v])=>`${esc(lab(c))} ${v>=0?'-':'+'}${pct(Math.abs(v))}p`).join(" · ");
+  box.innerHTML=`<div class="top"><div><small class="muted">${esc(p.group)} · ${esc(day(p.created_at))}</small>
+      <h2 id="sheet-title" style="margin:2px 0 6px">${p.badge?`<span class="ribbon" style="position:static;margin-right:8px;background:${p.badge==='best'?'var(--good)':'var(--bad)'}">${p.badge.toUpperCase()}</span>`:''}${esc(p.title)}</h2></div>
+      <button class="close" id="close">닫기 (뒤로 가기)</button></div>
+    <div class="chips">${p.steps.map(s=>`<span>${esc(s)}</span>`).join('<span style="background:none">→</span>')}</div>
+    <p>${esc(p.verdict)}</p>
+    ${p.status==='pending'?`<table><tr><th>S3 location</th><td><code>${esc(p.upload.s3_uri)}</code></td></tr><tr><th>Size</th><td>${p.upload.size_mb} MB</td></tr><tr><th>Status</th><td>분석 대기 중</td></tr></table>`:`
+    <table>
+      <tr><th>val Macro-F1${fn("f1")}${fn("valtest")}</th><td>${num(mt.val_macro_f1)}</td></tr>
+      <tr><th>test Macro-F1${fn("valtest")}</th><td><b>${num(mt.test_macro_f1)}</b></td></tr>
+      ${rec?`<tr><th>test Recall${fn("recall")}</th><td>${rec}</td></tr>`:''}
+      ${mt.flip_rate!==undefined?`<tr><th>Flip rate${fn("flip")}</th><td>${pct(mt.flip_rate)}</td></tr>`:''}
+      ${drop?`<tr><th>Reframing test${fn("reframe")} · 클래스별 맞힌 비율 변화</th><td>${drop}</td></tr>`:''}
+      <tr><th>Reframing test 결과</th><td>${esc(mt.blocking||'-')}</td></tr>
+      <tr><th>Settings</th><td>${esc(p.settings||'-')}</td></tr>
+    </table>`}
+    ${p.download?`<p style="margin-top:18px"><a class="btn" href="${esc(p.download.url)}" rel="noopener">Download dataset (${p.download.size_mb} MB)</a>
+      <span class="muted" style="margin-left:8px"><code>${esc(p.download.s3_uri)}</code></span></p>`:''}`;
+  sheet.hidden=false;document.getElementById('close').focus();
+  document.getElementById('close').onclick=()=>history.back();
+}
+window.addEventListener('hashchange',openFromHash);
+sheet.addEventListener('click',e=>{if(e.target===sheet)history.back();});
+document.addEventListener('keydown',e=>{if(e.key==="Escape"&&!sheet.hidden)history.back();});
+
+// ================= 슬라이드 =================
+const rail=document.getElementById('rail');
+document.getElementById('prev').onclick=()=>rail.scrollBy({left:-300,behavior:'smooth'});
+document.getElementById('next').onclick=()=>rail.scrollBy({left:300,behavior:'smooth'});
+
+// ================= 업로드 =================
+const drop=document.getElementById('drop'),zip=document.getElementById('zip'),bar=document.getElementById('bar'),msg=document.getElementById('upmsg');
+['dragenter','dragover'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('over')}));
+drop.addEventListener('drop',e=>{if(e.dataTransfer.files[0])send(e.dataTransfer.files[0]);});
+zip.addEventListener('change',()=>{if(zip.files[0])send(zip.files[0]);});
+function send(file){
+  if(!file.name.toLowerCase().endsWith('.zip')){msg.textContent='.zip 파일만 올릴 수 있다';return;}
+  if(file.size>3*1024**3){msg.textContent='3 GiB 이하만 받는다';return;}
+  const xhr=new XMLHttpRequest();xhr.open('POST','/api/upload');
+  xhr.setRequestHeader('Content-Type','application/zip');xhr.setRequestHeader('X-Filename',encodeURIComponent(file.name).replace(/%20/g,' ').slice(0,120));
+  xhr.upload.onprogress=e=>{if(e.lengthComputable){bar.style.width=(e.loaded/e.total*100)+'%';msg.textContent=`올리는 중… ${(e.loaded/1024**2).toFixed(0)} / ${(e.total/1024**2).toFixed(0)} MB`;}};
+  xhr.onload=()=>{let d={};try{d=JSON.parse(xhr.responseText)}catch(_){}
+    if(xhr.status===200&&d.ok){msg.innerHTML=`✓ S3 저장 완료 <code>${esc(d.s3_uri)}</code> · ${d.size_mb} MB · 엔진 실행 대기`;load().then(()=>document.getElementById('pipeline').scrollIntoView());}
+    else{msg.textContent='실패: '+(d.error||xhr.status);bar.style.width='0';}};
+  xhr.onerror=()=>{msg.textContent='연결이 끊겼다. 다시 시도한다';bar.style.width='0';};
+  msg.textContent='올리는 중…';xhr.send(file);
+}
+load();
+</script>
+</body>
+</html>

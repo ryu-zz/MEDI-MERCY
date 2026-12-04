@@ -1,0 +1,76 @@
+{
+  "dataset": "Kermany chest X-ray (3-class)",
+  "classes": [
+    "BACTERIAL_PNEUMONIA",
+    "NORMAL",
+    "VIRAL_PNEUMONIA"
+  ],
+  "split_version": "grouped_v3",
+  "chosen_candidate": "S00_baseline",
+  "selection_reason": "6개 후보가 측정 노이즈 안에 있어 구분되지 않는다. 전처리 단계가 가장 적고 빠른 설정을 택했다",
+  "selection_tolerance": 0.0085,
+  "indistinguishable_candidates": [
+    "S00_baseline",
+    "S05_gamma_dark",
+    "S04_gamma_bright",
+    "S09_gaussian_blur",
+    "S11_res320",
+    "S01_clahe2"
+  ],
+  "input_size": 224,
+  "baked": {
+    "steps": [
+      {
+        "name": "resize",
+        "params": {
+          "size": 224
+        }
+      }
+    ],
+    "note": "preprocessed/ 안의 이미지에 이미 적용돼 있다. 다시 적용하지 않는다",
+    "intermediate_cache_size": 256,
+    "intermediate_cache_note": "학습 시 속도를 위해 원본을 256px 정사각형으로 한 번 거친 뒤 224px로 줄였다. 보고한 점수는 이 경로에서 나왔으므로 산출물도 같은 경로로 만들었다. 원본에서 바로 줄인 경우와의 평균 픽셀 차이는 0.45/255다",
+    "jpeg_quality": 95,
+    "jpeg_requantization_error": 0.685
+  },
+  "runtime": {
+    "steps": [
+      {
+        "name": "to_tensor",
+        "params": {}
+      },
+      {
+        "name": "normalize",
+        "params": {}
+      }
+    ],
+    "note": "정규화는 음수를 만들어 JPEG에 담을 수 없다. dataloader.py가 적용한다",
+    "imagenet_mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "imagenet_std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "augmentation": {
+    "steps": [],
+    "note": "증강을 넣지 않았다. 15개 후보를 3시드로 비교한 결과 증강 강도가 올라갈수록 일관되게 성능이 떨어졌다 (강한 증강 -0.0147). 좌우 반전은 애초에 후보에 넣지 않았다 — 심장 위치 등 해부학적 좌우 비대칭이 영상의 의미를 바꾼다"
+  },
+  "reference_model": {
+    "architecture": "resnet18",
+    "inference_strategy": "single_seed42",
+    "val_image_macro_f1": 0.8385686274142824,
+    "val_patient_macro_f1": 0.8405792354117761,
+    "test_image_macro_f1": 0.7514954025785606,
+    "test_patient_macro_f1": 0.7271493788507265,
+    "checkpoints": [
+      "s3://aws-say3-student-dataset/students/aws-say3-13/P1/cxr/experiments/s2b_S00_baseline_seed42/best_model.pth"
+    ],
+    "note": "이 모델은 전처리를 비교하기 위한 계측 도구다. 제품의 결과물이 아니다. 사용자가 더 좋은 모델을 쓰면 이 숫자는 올라간다"
+  },
+  "generated_at": "2026-10-15T06:39:42+00:00"
+}

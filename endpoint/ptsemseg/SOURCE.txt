@@ -1,0 +1,2 @@
+ptsemseg/pspnet.py, utils.py: torchxrayvision 1.5.7 (Apache-2.0) baseline_models/chestx_det/ptsemseg 에서 그대로 복사.
+원 출처 meetshah1995/pytorch-semseg (MIT). 수정하지 않았다.

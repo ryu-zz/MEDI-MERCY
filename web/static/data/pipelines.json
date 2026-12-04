@@ -1,0 +1,359 @@
+{
+  "generated_at": "2026-10-22T05:44:25+00:00",
+  "links_expire_at": "2026-10-29T05:44:25+00:00",
+  "dataset": {
+    "name": "Kermany 소아 흉부 X-ray (3분류)",
+    "s3_uri": "s3://aws-say3-student-dataset/students/aws-say3-13/P1/cxr/chest_xray.zip",
+    "run": "kermany",
+    "mode": "fast"
+  },
+  "analysis": {
+    "images": 5856,
+    "broken": 0,
+    "classes": [
+      "NORMAL",
+      "BACTERIAL_PNEUMONIA",
+      "VIRAL_PNEUMONIA"
+    ],
+    "class_counts": {
+      "BACTERIAL_PNEUMONIA": 2780,
+      "NORMAL": 1583,
+      "VIRAL_PNEUMONIA": 1493
+    },
+    "patients": 3863,
+    "patient_key": "Kermany 파일명 규칙 (personN / IM-####)",
+    "duplicates": 30,
+    "size_median": [
+      1281,
+      888
+    ],
+    "split_images": {
+      "train": 4135,
+      "val": 1097,
+      "test": 624
+    },
+    "split_counts": {
+      "train": {
+        "BACTERIAL_PNEUMONIA": 2006,
+        "NORMAL": 1066,
+        "VIRAL_PNEUMONIA": 1063
+      },
+      "val": {
+        "BACTERIAL_PNEUMONIA": 532,
+        "NORMAL": 283,
+        "VIRAL_PNEUMONIA": 282
+      },
+      "test": {
+        "BACTERIAL_PNEUMONIA": 242,
+        "NORMAL": 234,
+        "VIRAL_PNEUMONIA": 148
+      }
+    },
+    "patient_leaks": {
+      "train-val": 0,
+      "dev-test": 0
+    },
+    "prior_shift_pp": {
+      "BACTERIAL_PNEUMONIA": -9.7,
+      "NORMAL": 11.7,
+      "VIRAL_PNEUMONIA": -2.0
+    },
+    "split_notes": [
+      "원본 test를 그대로 test로 쓴다 (다른 분포일 수 있어 더 엄격한 시험이다)",
+      "원본 val이 작거나(클래스 최소 0장) 클래스가 비어 train과 합친 뒤 환자 단위로 다시 나눴다"
+    ],
+    "shortcut_detected": true,
+    "verdict": "촬영 구도(aspect)만으로 dev의 라벨이 분리도 0.865로 갈린다. 모델이 폐가 아니라 구도를 배울 위험이 크다",
+    "threshold": 0.7,
+    "cues": {
+      "aspect": 0.865,
+      "lung_share_height": 0.839,
+      "lung_share_width": 0.576
+    },
+    "lung_share": {
+      "NORMAL": {
+        "dev": 0.732,
+        "test": 0.84
+      },
+      "BACTERIAL_PNEUMONIA": {
+        "dev": 0.848,
+        "test": 0.865
+      },
+      "VIRAL_PNEUMONIA": {
+        "dev": 0.842,
+        "test": 0.86
+      }
+    },
+    "lung_not_found_rate": 0.0072,
+    "after_crop_residual": 0.597
+  },
+  "direction": {
+    "summary": "사진 구도만으로 클래스가 갈린다. 그래서 구도를 없애는 Lung crop 계열을 먼저 보고, 화질 보정(CLAHE, Gamma)은 함께 비교한다",
+    "recommended": "lung_crop",
+    "recommended_title": "Lung crop",
+    "reason": "지름길이 발견됐다(aspect 분리도 0.865). 여백만 줄였을 때 기준선은 판정의 22.9%가 뒤집혔다. 차단을 통과한 후보 중 val 최고 0.8119와 허용 폭 0.0085 이내에서 단계가 가장 적은 lung_crop을 추천한다 (val 0.8119, 뒤집힘 5.8%)",
+    "test_reference": {
+      "note": "추천을 동결한 뒤 1회 계산했다. 추천에 쓰지 않았다",
+      "recommended_minus_baseline": 0.1046,
+      "ci95_patient_bootstrap": [
+        0.0773,
+        0.1363
+      ]
+    },
+    "blocking": {
+      "baseline_flip_rate": 0.2286,
+      "images": 398
+    },
+    "excluded": {
+      "lung_mask": "폐렴으로 하얘진 부위를 분할 모델이 폐 밖으로 보고 지운다 (Kermany test −0.024)",
+      "bone_suppression": "폐 크롭에 더하는 이득이 없고(−0.005) 뼈 성분 크기가 새 단서가 된다",
+      "augmentation": "증강 강도가 올라갈수록 성능이 떨어졌다 (Kermany 15종 비교)"
+    }
+  },
+  "pipelines": [
+    {
+      "id": "run-20261021-073022-lung_crop",
+      "group": "Engine run",
+      "title": "Lung crop",
+      "key": "lung_crop",
+      "steps": [
+        "Grayscale",
+        "Lung crop",
+        "Resize 256",
+        "Resize 224"
+      ],
+      "created_at": "2026-10-21T07:58:59+00:00",
+      "status": "done",
+      "badge": "best",
+      "metrics": {
+        "val_macro_f1": 0.8119,
+        "flip_rate": 0.0578,
+        "blocking": "Pass",
+        "test_macro_f1": 0.8825,
+        "test_recall": {
+          "NORMAL": 0.8632,
+          "BACTERIAL_PNEUMONIA": 0.9752,
+          "VIRAL_PNEUMONIA": 0.8108
+        },
+        "own_class_rate_drop": {
+          "NORMAL": 0.0194,
+          "BACTERIAL_PNEUMONIA": 0.0207,
+          "VIRAL_PNEUMONIA": -0.0196
+        }
+      },
+      "verdict": "추천. Shortcut이 발견된 데이터에서 reframing test를 통과한 후보 중 val Macro-F1이 가장 높은 후보와 허용 폭(0.0085) 안에 있고, 처리 단계가 가장 적다. 여백을 잘라도 판정이 5.8%만 바뀌었다",
+      "eligible": true,
+      "settings": "ResNet18 · seed 42 · 10 epochs · last epoch",
+      "download": {
+        "url": "https://aws-say3-student-dataset.s3.amazonaws.com/students/aws-say3-13/P1/cxr/engine_results/kermany/20261021-073022/medi_mercy_output_lung_crop.zip?<presigned-query-removed>",
+        "filename": "medi_mercy_output_lung_crop.zip",
+        "size_mb": 82.0,
+        "s3_uri": "s3://aws-say3-student-dataset/students/aws-say3-13/P1/cxr/engine_results/kermany/20261021-073022/medi_mercy_output_lung_crop.zip"
+      }
+    },
+    {
+      "id": "run-20261021-073022-lung_crop_clahe",
+      "group": "Engine run",
+      "title": "Lung crop + CLAHE",
+      "key": "lung_crop_clahe",
+      "steps": [
+        "Grayscale",
+        "Lung crop",
+        "CLAHE",
+        "Resize 256",
+        "Resize 224"
+      ],
+      "created_at": "2026-10-21T07:58:59+00:00",
+      "status": "done",
+      "badge": null,
+      "metrics": {
+        "val_macro_f1": 0.8037,
+        "flip_rate": 0.0553,
+        "blocking": "Pass",
+        "test_macro_f1": 0.8772,
+        "test_recall": {
+          "NORMAL": 0.8675,
+          "BACTERIAL_PNEUMONIA": 0.9711,
+          "VIRAL_PNEUMONIA": 0.7905
+        },
+        "own_class_rate_drop": {
+          "NORMAL": 0.0194,
+          "BACTERIAL_PNEUMONIA": 0.0259,
+          "VIRAL_PNEUMONIA": 0.049
+        }
+      },
+      "verdict": "Reframing test는 통과했다(flip rate 5.5%). 추천보다 단계가 많아 BEST가 되지 않았다",
+      "eligible": true,
+      "settings": "ResNet18 · seed 42 · 10 epochs · last epoch",
+      "download": null
+    },
+    {
+      "id": "run-20261021-073022-baseline",
+      "group": "Engine run",
+      "title": "Baseline",
+      "key": "baseline",
+      "steps": [
+        "Grayscale",
+        "Resize 256",
+        "Resize 224"
+      ],
+      "created_at": "2026-10-21T07:58:59+00:00",
+      "status": "done",
+      "badge": null,
+      "metrics": {
+        "val_macro_f1": 0.8286,
+        "flip_rate": 0.2286,
+        "blocking": "Baseline",
+        "test_macro_f1": 0.7779,
+        "test_recall": {
+          "NORMAL": 0.6239,
+          "BACTERIAL_PNEUMONIA": 0.9669,
+          "VIRAL_PNEUMONIA": 0.777
+        },
+        "own_class_rate_drop": {
+          "NORMAL": 0.6796,
+          "BACTERIAL_PNEUMONIA": 0.0,
+          "VIRAL_PNEUMONIA": 0.0098
+        }
+      },
+      "verdict": "비교 기준. 여백만 잘라도 판정이 22.9% 바뀌었다. val 점수는 가장 높지만, 그 점수의 일부는 shortcut에서 나온다",
+      "eligible": false,
+      "settings": "ResNet18 · seed 42 · 10 epochs · last epoch",
+      "download": null
+    },
+    {
+      "id": "run-20261021-073022-clahe",
+      "group": "Engine run",
+      "title": "CLAHE",
+      "key": "clahe",
+      "steps": [
+        "Grayscale",
+        "CLAHE",
+        "Resize 256",
+        "Resize 224"
+      ],
+      "created_at": "2026-10-21T07:58:59+00:00",
+      "status": "done",
+      "badge": null,
+      "metrics": {
+        "val_macro_f1": 0.8194,
+        "flip_rate": 0.2337,
+        "blocking": "Fail",
+        "test_macro_f1": 0.7816,
+        "test_recall": {
+          "NORMAL": 0.6282,
+          "BACTERIAL_PNEUMONIA": 0.9752,
+          "VIRAL_PNEUMONIA": 0.777
+        },
+        "own_class_rate_drop": {
+          "NORMAL": 0.699,
+          "BACTERIAL_PNEUMONIA": 0.0,
+          "VIRAL_PNEUMONIA": -0.0686
+        }
+      },
+      "verdict": "Reframing test 실패(flip rate 23.4%). 화질은 바꾸지만 사진 구도는 그대로라 shortcut이 남는다",
+      "eligible": false,
+      "settings": "ResNet18 · seed 42 · 10 epochs · last epoch",
+      "download": null
+    },
+    {
+      "id": "run-20261021-073022-gamma",
+      "group": "Engine run",
+      "title": "Gamma correction",
+      "key": "gamma",
+      "steps": [
+        "Grayscale",
+        "Gamma 1.4",
+        "Resize 256",
+        "Resize 224"
+      ],
+      "created_at": "2026-10-21T07:58:59+00:00",
+      "status": "done",
+      "badge": "worst",
+      "metrics": {
+        "val_macro_f1": 0.814,
+        "flip_rate": 0.2337,
+        "blocking": "Fail",
+        "test_macro_f1": 0.7766,
+        "test_recall": {
+          "NORMAL": 0.6239,
+          "BACTERIAL_PNEUMONIA": 0.9793,
+          "VIRAL_PNEUMONIA": 0.7568
+        },
+        "own_class_rate_drop": {
+          "NORMAL": 0.6893,
+          "BACTERIAL_PNEUMONIA": 0.0104,
+          "VIRAL_PNEUMONIA": -0.0784
+        }
+      },
+      "verdict": "Reframing test에 실패한 후보 중 test Macro-F1이 가장 낮다. 여백만 잘라도 판정이 23.4% 바뀌었다. 모델이 폐가 아니라 사진 구도를 보고 있다는 뜻이다",
+      "eligible": false,
+      "settings": "ResNet18 · seed 42 · 10 epochs · last epoch",
+      "download": null
+    },
+    {
+      "id": "release-v2",
+      "group": "Release",
+      "title": "v2 · Lung crop dataset",
+      "key": "v2",
+      "steps": [
+        "Grayscale",
+        "Lung crop",
+        "Resize 256",
+        "Resize 224"
+      ],
+      "created_at": "2026-10-20T07:51:04+00:00",
+      "status": "done",
+      "badge": null,
+      "metrics": {
+        "val_macro_f1": 0.7918,
+        "test_macro_f1": 0.868,
+        "test_recall": {
+          "NORM": 0.8675,
+          "BACT": 0.9793,
+          "VIRA": 0.75
+        },
+        "blocking": "Pass (6/6 CNNs)"
+      },
+      "verdict": "CNN 6종에 똑같이 넣어 6개 모두 test Macro-F1이 올라 확정한 버전(평균 +0.102). 이 데이터로 배포 모델을 SageMaker Training Job에서 학습했다",
+      "settings": "ResNet18 · SageMaker Training Job · seed 42 · 15 epochs · last epoch",
+      "download": {
+        "url": "https://aws-say3-student-dataset.s3.amazonaws.com/students/aws-say3-13/P1/cxr/deliverables/medi_mercy_output_v2.zip?<presigned-query-removed>",
+        "filename": "medi_mercy_output_v2.zip",
+        "size_mb": 82.8,
+        "s3_uri": "s3://aws-say3-student-dataset/students/aws-say3-13/P1/cxr/deliverables/medi_mercy_output_v2.zip"
+      }
+    },
+    {
+      "id": "release-v1",
+      "group": "Release",
+      "title": "v1 · Baseline dataset",
+      "key": "v1",
+      "steps": [
+        "Grayscale",
+        "Resize 224"
+      ],
+      "created_at": "2026-10-15T07:04:59+00:00",
+      "status": "done",
+      "badge": null,
+      "metrics": {
+        "val_macro_f1": 0.8394,
+        "test_macro_f1": 0.7841,
+        "test_recall": {
+          "NORM": 0.6111,
+          "BACT": 0.9711,
+          "VIRA": 0.8176
+        },
+        "blocking": "Fail (NORMAL 99.6% → 34.9%)"
+      },
+      "verdict": "흔히 쓰는 전처리 15종을 비교했지만 차이가 없어 원본을 그대로 쓴 첫 버전. 사진 위아래 여백 shortcut이 남아 test에서 정상 사진을 많이 놓쳤다",
+      "settings": "ResNet18 · SageMaker Training Job · seed 42 · 15 epochs · best-val epoch",
+      "download": {
+        "url": "https://aws-say3-student-dataset.s3.amazonaws.com/students/aws-say3-13/P1/cxr/deliverables/medi_mercy_output.zip?<presigned-query-removed>",
+        "filename": "medi_mercy_output_v1.zip",
+        "size_mb": 79.4,
+        "s3_uri": "s3://aws-say3-student-dataset/students/aws-say3-13/P1/cxr/deliverables/medi_mercy_output.zip"
+      }
+    }
+  ]
+}

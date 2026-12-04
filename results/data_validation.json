@@ -1,0 +1,131 @@
+{
+  "dataset": "Kermany chest X-ray (3-class)",
+  "split_version": "grouped_v3",
+  "total_images": 5856,
+  "checked_at": "2026-10-15T06:39:39+00:00",
+  "checks": [
+    {
+      "name": "라벨-메타데이터 상관",
+      "question": "이미지 내용을 보지 않고 파일 크기만으로 라벨을 맞힐 수 있는가",
+      "multiclass_macro_f1": 0.5221,
+      "multiclass_majority_baseline": 0.4851,
+      "binary_normal_vs_pneumonia_accuracy": 0.8456,
+      "binary_majority_baseline": 0.7422,
+      "binary_lift_over_baseline": 0.1034,
+      "median_geometry_by_class": {
+        "BACTERIAL_PNEUMONIA": {
+          "width": 1128.0,
+          "height": 760.0,
+          "aspect": 1.48
+        },
+        "NORMAL": {
+          "width": 1638.0,
+          "height": 1325.0,
+          "aspect": 1.223
+        },
+        "VIRAL_PNEUMONIA": {
+          "width": 1272.0,
+          "height": 832.0,
+          "aspect": 1.506
+        }
+      },
+      "warn": true
+    },
+    {
+      "name": "분할 간 분포 이동",
+      "question": "dev와 test의 클래스별 기하 분포가 같은가",
+      "feature": "aspect_ratio (width / height)",
+      "wide_threshold": 1.5,
+      "table": [
+        {
+          "label": "BACTERIAL_PNEUMONIA",
+          "dev_median": 1.4796,
+          "test_median": 1.495,
+          "median_shift": 0.0154,
+          "dev_share_above_1.5": 0.4504,
+          "test_share_above_1.5": 0.4917,
+          "ks_statistic": 0.0761,
+          "ks_pvalue": 0.1466152842263561,
+          "train_val_median_shift": -0.0121
+        },
+        {
+          "label": "NORMAL",
+          "dev_median": 1.2231,
+          "test_median": 1.3531,
+          "median_shift": 0.13,
+          "dev_share_above_1.5": 0.0222,
+          "test_share_above_1.5": 0.2692,
+          "ks_statistic": 0.336,
+          "ks_pvalue": 1.60598010700339e-20,
+          "train_val_median_shift": 0.0154
+        },
+        {
+          "label": "VIRAL_PNEUMONIA",
+          "dev_median": 1.5058,
+          "test_median": 1.5261,
+          "median_shift": 0.0203,
+          "dev_share_above_1.5": 0.51,
+          "test_share_above_1.5": 0.5473,
+          "ks_statistic": 0.0681,
+          "ks_pvalue": 0.5411617904066887,
+          "train_val_median_shift": 0.0022
+        }
+      ],
+      "max_abs_median_shift_dev_to_test": 0.13,
+      "max_abs_median_shift_train_to_val": 0.0154,
+      "ratio_to_control": 8.44,
+      "warn": true,
+      "note": "train 대비 val의 이동은 대조군이다. val은 train과 같은 풀에서 환자 단위로 쪼갠 것이므로 이동이 거의 없어야 한다. dev->test 이동이 train->val 이동보다 크게 크다면, val 점수로는 test 성능을 예측할 수 없다"
+    },
+    {
+      "name": "환자 누수와 라벨 일관성",
+      "train_val_overlap": 0,
+      "dev_test_overlap": 0,
+      "mixed_label_patients": 0,
+      "patients": {
+        "train": 2767,
+        "val": 691,
+        "test": 405
+      },
+      "images": {
+        "train": 4233,
+        "val": 999,
+        "test": 624
+      },
+      "images_per_patient": {
+        "test/BACT": 3.143,
+        "test/NORM": 1.158,
+        "test/VIRA": 1.175,
+        "train/BACT": 1.898,
+        "train/NORM": 1.349,
+        "train/VIRA": 1.24,
+        "val/BACT": 1.742,
+        "val/NORM": 1.293,
+        "val/VIRA": 1.211
+      },
+      "class_ratio": {
+        "test": {
+          "BACTERIAL_PNEUMONIA": 0.3878,
+          "NORMAL": 0.375,
+          "VIRAL_PNEUMONIA": 0.2372
+        },
+        "train": {
+          "BACTERIAL_PNEUMONIA": 0.4864,
+          "NORMAL": 0.2582,
+          "VIRAL_PNEUMONIA": 0.2554
+        },
+        "val": {
+          "BACTERIAL_PNEUMONIA": 0.4795,
+          "NORMAL": 0.2563,
+          "VIRAL_PNEUMONIA": 0.2643
+        }
+      },
+      "max_class_ratio_deviation_dev_to_test": 11.775,
+      "warn": false
+    }
+  ],
+  "warnings": [
+    "라벨-메타데이터 상관",
+    "분할 간 분포 이동"
+  ]
+}

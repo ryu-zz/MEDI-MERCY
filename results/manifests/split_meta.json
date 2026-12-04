@@ -1,0 +1,59 @@
+{
+  "split_version": "grouped_v3",
+  "supersedes": [
+    "grouped_v1",
+    "grouped_v2"
+  ],
+  "structure": "train / val / test (단일 validation)",
+  "built_from": "원본 train/val/test 폴더 (이전 분할 결과를 쓰지 않음)",
+  "patient_key": "폐렴: dev|test :: p :: label :: personN (person 번호가 클래스별 일련번호라 라벨 포함) / 정상: dev|test :: im :: IM번호",
+  "mixed_label_groups": 0,
+  "dev_merge": "train + 원본 val (번호 체계가 이어짐)",
+  "test_policy": "별도 번호 체계이고 최종 평가 전용이라 재분할하지 않음",
+  "n_folds": 5,
+  "val_fold": 0,
+  "split_seed": 1,
+  "seed_attempts": 2,
+  "balance_tolerance_pp": 1.0,
+  "achieved_class_deviation_pp": 0.719,
+  "size_tolerance": 0.05,
+  "achieved_size_deviation": 0.0453,
+  "sklearn_version": "1.7.2",
+  "counts": {
+    "train": 4233,
+    "val": 999,
+    "test": 624
+  },
+  "patients": {
+    "train": 2767,
+    "val": 691,
+    "test": 405
+  },
+  "patient_leak": {
+    "train_val": 0
+  },
+  "images_per_patient_by_class": {
+    "train": {
+      "BACTERIAL_PNEUMONIA": 1.9,
+      "NORMAL": 1.35,
+      "VIRAL_PNEUMONIA": 1.24
+    },
+    "val": {
+      "BACTERIAL_PNEUMONIA": 1.74,
+      "NORMAL": 1.29,
+      "VIRAL_PNEUMONIA": 1.21
+    },
+    "test": {
+      "BACTERIAL_PNEUMONIA": 3.14,
+      "NORMAL": 1.16,
+      "VIRAL_PNEUMONIA": 1.17
+    }
+  },
+  "limitations": [
+    "라벨은 파일명 토큰 규칙에서 만든 값이고 임상 재판독 정답이 아니다",
+    "personN과 IM 번호가 환자 식별자라는 보장은 없다. 같은 검사로 보이는 영상을 묶은 추정이다",
+    "번호 체계가 분할마다 다시 시작하므로 dev-test 환자 동일성은 확인할 수 없다",
+    "정상 영상에는 personN이 없어 IM 번호로 대체했다",
+    "이미지 단위 지표는 환자당 이미지 수가 많은 클래스에 가중치를 더 준다"
+  ]
+}
