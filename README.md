@@ -22,6 +22,12 @@
 
 > 연구 및 포트폴리오용 프로토타입이며, 의료 진단이나 임상 의사결정을 위한 의료기기가 아닙니다.
 
+## 시연 영상
+
+[![MEDI-MERCY 시연](docs/demo/medi_mercy_demo.gif)](docs/demo/medi_mercy_demo.mp4)
+
+위 그림은 앞부분 12초입니다. 전체 영상(2분)은 [docs/demo/medi_mercy_demo.mp4](docs/demo/medi_mercy_demo.mp4)에서 볼 수 있습니다.
+
 ![웹 화면](docs/images/web_top.png)
 
 ## 목차
